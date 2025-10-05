@@ -1,0 +1,28 @@
+/* src/index.css — put this at the very top (or replace existing @theme block) */
+@import "tailwindcss";
+
+/* design tokens using Tailwind v4 @theme */
+@theme {
+  /* brand color (keeps available for components if you want) */
+  --color-brand: #000000;        /* black */
+  /* page background: a warm yellow — tweak hex if you want a different shade */
+  --color-page-bg: #FFEB3B;      /* material yellow-300 */
+  /* nav active/hover text/background */
+  --color-nav-active-bg: rgba(0,0,0,0.08);
+  --color-nav-active-text: #000000;
+}
+
+/* Make body use the CSS token when using Tailwind arbitrary utilities isn’t enough */
+html, body, #root {
+  height: 100%;
+}
+
+/* Give the document root a CSS variable background fallback so non-Tailwind elements pick it up */
+:root {
+  background-color: var(--color-page-bg);
+}
+
+/* Optional: ensure main tailwind containers also inherit the token if needed */
+.app-bg {
+  background-color: var(--color-page-bg);
+}
